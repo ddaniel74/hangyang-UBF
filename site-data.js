@@ -30,11 +30,12 @@ window.SITE_DATA = {
 
   // 3. 예배 및 모임 안내 (최대 4칸 추천, 추가/삭제 가능)
   worshipSchedules: [
-    { name: "주일 1부 예배", time: "시간 입력", place: "장소 입력" },
-    { name: "주일 2부 예배", time: "시간 입력", place: "장소 입력" },
-    { name: "캠퍼스·청년 모임", time: "시간 입력", place: "장소 입력" },
-    { name: "수요 말씀 모임", time: "시간 입력", place: "장소 입력" }
+    { name: "안디옥 예배", time: "주일 오전 10:45", place: "지하예배홀" },
+    { name: "셋집 예배", time: "주일 오전 10:45", place: "2층홀" },
+    { name: "청년학생회 소감모임", time: "금요일 오후 6:30", place: "지하예배홀" },
+    { name: "새벽기도", time: "월–금·주일 오전 5:30", place: "지하예배홀" }
   ],
+
 
   // 6. 이번 주 교회 소식 (목록 클릭 시 상세 창 표시)
   newsItems: [
