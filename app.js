@@ -29,7 +29,7 @@
   const worshipGrid = document.getElementById('worshipGrid');
   if (worshipGrid) {
     worshipGrid.innerHTML = data.worshipSchedules.map(s => `
-      <div class="py-4 sm:py-1 sm:px-5 text-center">
+      <div class="py-5 sm:py-5 sm:px-5 text-center">
         <div class="text-sm font-semibold text-[#1D2475] mb-1">${s.name}</div>
         <div class="text-lg font-bold text-[#1C1F2E]">${s.time}</div>
         <div class="text-xs text-[#676D7E] mt-1">${s.place}</div>
