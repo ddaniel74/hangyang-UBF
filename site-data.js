@@ -119,11 +119,12 @@ window.SITE_DATA = {
 
   // 9. 오시는 길 및 연락처
   location: {
-    headline: "서울 성동구 (상세 주소 입력)",
+    headline: "서울 성동구 살곶이8길 16(행당동)",
     subline: "한양 UBF 센터",
-    fullAddress: "서울특별시 성동구 (정확한 도로명 주소·층수 입력)",
+    fullAddress: "04764 서울특별시 성동구 살곶이8길 16(행당동)",
     parking: "주차 가능 여부 및 인근 공영주차장 안내 입력",
-    contact: "연락처 / 이메일 입력",
+    contact: "john@hyubf.org",
+
     subways: [
       { line: "2호선", color: "#00A84D", textColor: "#FFFFFF", station: "한양대역", note: "출구·도보 시간 입력" },
       { line: "왕십리", color: "#FABE00", textColor: "#1C1F2E", station: "왕십리역", note: "2·5·수인분당·경의중앙선" }
