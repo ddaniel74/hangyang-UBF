@@ -662,7 +662,7 @@
       heroIdx = (heroIdx + 1) % heroSlides.length;
       heroSlides[heroIdx].classList.remove('opacity-0');
       heroSlides[heroIdx].classList.add('opacity-100');
-    }, 2000);
+    }, 4000);
   }
 
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
