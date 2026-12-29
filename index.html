@@ -235,52 +235,39 @@
       </div>
     </section>
 
-    <!-- 오시는 길 -->
+        <!-- 예배와 모임 -->
     <section id="location" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="mb-6">
-        <h2 class="text-2xl font-bold text-[#1C1F2E]">오시는 길</h2>
-        <p class="text-sm text-[#585D6E] mt-1">한양대학교 인근에 자리해 대중교통으로 편하게 오실 수 있습니다.</p>
+        <h2 class="text-2xl font-bold text-[#1C1F2E]">예배와 모임</h2>
+        <p class="text-sm text-[#585D6E] mt-1">한양 UBF의 정기 예배와 모임 일정을 안내합니다.</p>
       </div>
 
-      <div class="bg-white/75 backdrop-blur-[2px] rounded-2xl border border-[#DFE3EC]/90 shadow-[0_4px_20px_rgba(29,36,117,0.05)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 bg-[#F6F7FA]/80 rounded-xl border border-[#DFE3EC]/90 p-6">
-          <div class="flex items-center gap-2 text-[#1D2475] font-semibold text-sm mb-4">
-            <i data-lucide="train-front" class="w-4 h-4"></i>
-            <span>주변 지하철역 안내</span>
+      <div class="bg-white/75 backdrop-blur-[2px] rounded-2xl border border-[#DFE3EC]/90 shadow-[0_4px_20px_rgba(29,36,117,0.05)] p-6 sm:p-8">
+        <dl class="divide-y divide-[#E5E8F0]">
+          <div class="py-3.5 first:pt-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+            <dt class="sm:w-48 shrink-0 font-bold text-[#1D2475]">안디옥 예배</dt>
+            <dd class="text-[15px] text-[#1C1F2E]">매주 주일 오전 10시 45분, 지하예배홀</dd>
           </div>
-          <div id="subwayList" class="space-y-3"></div>
-          <div id="mapLinkArea" class="mt-4"></div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E8F0]">
-            <div>
-              <h3 id="locationHeadline" class="text-xl font-bold text-[#1C1F2E]"></h3>
-              <p id="locationSubline" class="text-sm text-[#585D6E] mt-1"></p>
-            </div>
-            <button type="button" id="copyAddressBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CFD4E2] text-sm font-medium text-[#1C1F2E] hover:bg-[#F6F7FA] transition-colors shrink-0">
-              <i data-lucide="copy" class="w-4 h-4 text-[#1D2475]"></i>
-              <span>주소 복사</span>
-            </button>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+            <dt class="sm:w-48 shrink-0 font-bold text-[#1D2475]">셋집 예배</dt>
+            <dd class="text-[15px] text-[#1C1F2E]">매주 주일 오전 10시 45분, 2층홀</dd>
           </div>
-
-          <ul class="space-y-2.5 text-sm text-[#34384A]">
-            <li class="flex items-start gap-2.5">
-              <i data-lucide="map-pin" class="w-4 h-4 text-[#1D2475] shrink-0 mt-0.5"></i>
-              <span><strong>위치:</strong> <span id="locationFullAddress"></span></span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i data-lucide="car" class="w-4 h-4 text-[#1D2475] shrink-0 mt-0.5"></i>
-              <span><strong>주차:</strong> <span id="locationParking"></span></span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i data-lucide="phone" class="w-4 h-4 text-[#1D2475] shrink-0 mt-0.5"></i>
-              <span><strong>문의:</strong> <span id="locationContact"></span></span>
-            </li>
-          </ul>
-        </div>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+            <dt class="sm:w-48 shrink-0 font-bold text-[#1D2475]">청년학생회 소감모임</dt>
+            <dd class="text-[15px] text-[#1C1F2E]">매주 금요일 오후 6시 30분, 지하예배홀</dd>
+          </div>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+            <dt class="sm:w-48 shrink-0 font-bold text-[#1D2475]">새벽기도</dt>
+            <dd class="text-[15px] text-[#1C1F2E]">월–금, 주일 오전 5시 30분, 지하예배홀</dd>
+          </div>
+          <div class="py-3.5 last:pb-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+            <dt class="sm:w-48 shrink-0 font-bold text-[#1D2475]">다음 소감모임</dt>
+            <dd class="text-[15px] font-semibold text-[#1C1F2E]">1월 1일 금요일 오후 6:30</dd>
+          </div>
+        </dl>
       </div>
     </section>
+
   </main>
 
   <!-- 푸터 -->
