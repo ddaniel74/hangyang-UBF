@@ -74,3 +74,27 @@ body {
 .circle-menu a:hover .circle-icon { transform: translateY(-4px); }
 .circle-menu strong { font-size: 17px; font-weight: 800; color: #5A3D12; white-space: nowrap; text-shadow: 0 0 8px #fff; }
 .circle-menu a:nth-child(n+4) strong { color: #123B63; }
+
+/* ===== 첫 사진과 아이콘 메뉴 자연스럽게 잇기 ===== */
+#intro { border-bottom: 0; }
+#intro .z-10 { padding-bottom: 150px; }
+
+.circle-menu {
+  position: relative;
+  z-index: 20;
+  isolation: isolate;
+  margin-top: -120px;
+  padding-top: 80px;
+  background: none;
+}
+.circle-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)),
+              url("assets/730_926.jpg") right center / cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 140px, #000 calc(100% - 80px), transparent);
+  mask-image: linear-gradient(transparent, #000 140px, #000 calc(100% - 80px), transparent);
+}
