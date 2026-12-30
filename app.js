@@ -669,7 +669,7 @@
     };
     const start = () => {
       clearInterval(window.__heroSlideTimer);
-      window.__heroSlideTimer = setInterval(() => show((heroIdx + 1) % heroSlides.length), 2000);
+      window.__heroSlideTimer = setInterval(() => show((heroIdx + 1) % heroSlides.length), 4000);
     };
 
     heroSlides.forEach((_, n) => {
