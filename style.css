@@ -100,3 +100,8 @@ body {
 @media (min-width: 768px) { .quick-card { grid-template-columns: repeat(4, 1fr); } }
 #community { margin-top: 56px; }
 #community, #worship, #news, #qna { scroll-margin-top: 88px; }
+
+/* ===== 아이콘 마우스 효과 ===== */
+.quick-card a { transition: transform .2s ease; }
+.quick-card a:hover,
+.quick-card a:focus-visible { transform: scale(1.08); }
