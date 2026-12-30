@@ -105,3 +105,5 @@ body {
 .quick-card a { transition: transform .2s ease; }
 .quick-card a:hover,
 .quick-card a:focus-visible { transform: scale(1.08); }
+.quick-card svg { transition: transform .2s ease; }
+.quick-card a:hover svg { transform: scale(1.3); }
