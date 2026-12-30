@@ -116,5 +116,5 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: url("assets/1019546_242413_4027.jpg") center / cover no-repeat;
-  opacity: 0.2;
+  opacity: 0.5;
 }
