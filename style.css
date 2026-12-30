@@ -63,7 +63,7 @@ body {
   --circle-bottom: #9E7540;
   padding: 40px 16px;
   background: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)),
-              url("assets/cross-sky.jpg") right center / cover;
+                            url("assets/730_926.jpg") right center / cover;
 }
 .circle-menu-list { display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 28px; max-width: 640px; margin: 0 auto; }
 .circle-menu a { grid-column: span 2; display: flex; flex-direction: column; align-items: center; gap: 14px; }
