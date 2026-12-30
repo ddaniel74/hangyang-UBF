@@ -651,18 +651,37 @@
   })();
 
 
-  // 히어로 배경 이미지 2초 간격 자동 전환
+    // 사진 2초 자동 전환 + 점 눌러서 보기
   const heroSlides = document.querySelectorAll('.hero-slide');
-  if (heroSlides.length > 1) {
+  const frame = document.querySelector('.gallery-frame');
+  if (heroSlides.length > 1 && frame) {
     let heroIdx = 0;
-    if (window.__heroSlideTimer) clearInterval(window.__heroSlideTimer);
-    window.__heroSlideTimer = setInterval(() => {
-      heroSlides[heroIdx].classList.remove('opacity-100');
-      heroSlides[heroIdx].classList.add('opacity-0');
-      heroIdx = (heroIdx + 1) % heroSlides.length;
-      heroSlides[heroIdx].classList.remove('opacity-0');
-      heroSlides[heroIdx].classList.add('opacity-100');
-    }, 2000);
+    const dots = document.createElement('div');
+    dots.className = 'gallery-dots';
+
+    const show = (next) => {
+      heroIdx = next;
+      heroSlides.forEach((slide, n) => {
+        slide.classList.toggle('opacity-100', n === next);
+        slide.classList.toggle('opacity-0', n !== next);
+        dots.children[n].classList.toggle('active', n === next);
+      });
+    };
+    const start = () => {
+      clearInterval(window.__heroSlideTimer);
+      window.__heroSlideTimer = setInterval(() => show((heroIdx + 1) % heroSlides.length), 2000);
+    };
+
+    heroSlides.forEach((_, n) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `${n + 1}번째 사진 보기`);
+      dot.addEventListener('click', () => { show(n); start(); });
+      dots.appendChild(dot);
+    });
+    frame.appendChild(dots);
+    show(0);
+    start();
   }
 
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
