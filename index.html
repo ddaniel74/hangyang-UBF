@@ -9,35 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="overflow-x-hidden relative bg-[#F4F6FB]">
-
-  <!-- 페이지 전체를 채우는 한양대 캠퍼스(본관·사자상) 배경 레이어 -->
-  <div aria-hidden="true" class="campus-bg-layer pointer-events-none select-none fixed inset-0 z-0 overflow-hidden bg-[#F4F6FB]">
-    <img
-      src="assets/hanyang-campus.jpg"
-      alt=""
-      class="w-full h-full object-cover object-center"
-    >
-  </div>
-
-  <!-- 한양 블루 포인트 라인 -->
-  <div class="relative z-30 h-1 w-full bg-gradient-to-r from-[#1D2475] via-[#2B3E94] to-[#1D2475]"></div>
-
-  <!-- 상단 유틸리티 바 -->
-  <div class="relative z-30 bg-[#ECEFF6]/95 border-b border-[#DFE3EC] text-xs text-[#585D6E]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
-      <span id="topBarSubtitle" class="truncate">한양 UBF</span>
-      <div class="hidden sm:flex items-center gap-4 shrink-0">
-        <a href="#intro" class="hover:text-[#1D2475] transition-colors">공동체 소개</a>
-        <span class="text-[#CFD4E2]">|</span>
-        <button type="button" data-open-modal="bulletinModal" class="hover:text-[#1D2475] transition-colors">이번 주 주보</button>
-        <span class="text-[#CFD4E2]">|</span>
-        <a href="#location" class="hover:text-[#1D2475] transition-colors">오시는 길</a>
-        <span class="text-[#CFD4E2]">|</span>
-        <button type="button" data-open-modal="dailyBreadModal" class="hover:text-[#1D2475] transition-colors">오늘의 양식</button>
-      </div>
-    </div>
-  </div>
+<body class="overflow-x-hidden relative bg-white">
 
   <!-- 메인 헤더 -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#DFE3EC]">
@@ -64,11 +36,12 @@
         <a href="#news" class="hover:text-[#1D2475] transition-colors whitespace-nowrap">소식·주보</a>
         <a href="#qna" class="hover:text-[#1D2475] transition-colors whitespace-nowrap">Q&amp;A</a>
         <a href="#location" class="hover:text-[#1D2475] transition-colors whitespace-nowrap">오시는 길</a>
+        <button type="button" data-open-modal="dailyBreadModal" class="hover:text-[#1D2475] whitespace-nowrap">오늘의 양식</button>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" data-open-modal="visitorModal" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1D2475] text-white text-sm font-medium hover:bg-[#141954] transition-colors whitespace-nowrap">
-          <span>처음 오셨나요?</span>
+          <span>새가족 안내</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
         <button type="button" id="mobileMenuBtn" aria-label="메뉴 열기" class="md:hidden p-2 rounded-lg border border-[#DFE3EC] text-[#34384A] hover:bg-[#F6F7FA]">
@@ -93,72 +66,48 @@
 
   <main id="top" class="relative z-10">
     <!-- 히어로 섹션 -->
-    <section id="intro" class="relative overflow-hidden border-b border-[#DFE3EC] bg-[#F6F7FA]">
-      <div class="relative min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] flex items-center">
+    <section id="intro" class="sky-hero">
+      <div class="sky-inner">
+        <span id="heroBadgeText" hidden></span>
+        <h1><span id="heroTitleLine1"></span><br><span id="heroTitleLine2"></span></h1>
+        <p id="heroDesc"></p>
+        <p class="sky-verse">“너희는 세상의 빛이라” <small>마태복음 5:14</small></p>
+        <div class="sky-worship">
+          <i data-lucide="book-open"></i>
+          <div><b>주일예배 &nbsp;오전 10:45</b><span>처음 오시는 분도 편안하게<br>함께 예배드릴 수 있습니다.</span></div>
+          <a href="#worship">예배안내 보기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="quick-card" aria-label="바로가기">
+        <a href="#community"><i data-lucide="church"></i><strong>교회 소개</strong><span>한양 UBF를<br>소개합니다.</span></a>
+        <a href="#worship"><i data-lucide="calendar-days"></i><strong>예배 안내</strong><span>예배 시간과<br>장소 안내</span></a>
+        <a href="#news"><i data-lucide="megaphone"></i><strong>소식과 주보</strong><span>이번 주<br>공동체 소식</span></a>
+        <a href="#qna"><i data-lucide="message-circle-question"></i><strong>Q&amp;A</strong><span>궁금한 점을<br>남겨 주세요.</span></a>
+        <a href="#location"><i data-lucide="users"></i><strong>모임 안내</strong><span>함께하는<br>모임 일정</span></a>
+    </nav>
+
+    <section class="gallery">
+      <h2>함께하는 모습</h2>
+      <div class="gallery-frame">
         <img
           src="assets/hero-1.jpg"
           alt="한양 UBF 공동체 찬양 모습"
           class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-100"
         >
-        <img
+<img
           src="assets/hero-2.jpg"
           alt="한양 UBF 예배당에 모인 공동체"
           class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0"
         >
-                <img src="assets/hero-3.jpg" alt="여름수양회 단체 사진" class="hero-slide absolute inset-0 w-full h-full object-contain bg-[#1C1F2E] transition-opacity duration-700 ease-in-out opacity-0">
-        <img src="assets/hero-4.jpg" alt="여름수양회 강당" class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0">
-        <img src="assets/hero-5.jpg" alt="시험기간 간식 나눔" class="hero-slide absolute inset-0 w-full h-full object-contain bg-[#1C1F2E] transition-opacity duration-700 ease-in-out opacity-0">
-        <img src="assets/hero-6.jpg" alt="탁구 모임" class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0">
-        <img src="assets/hero-7.jpg" alt="농구 모임" class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0">
-        <div class="hero-gradient absolute inset-0"></div>
-
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 w-full">
-          <div class="max-w-xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1D2475] text-white text-xs font-medium tracking-tight mb-5">
-              <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#F2931E]"></span>
-              <span id="heroBadgeText"></span>
-            </div>
-            <h1 class="hero-text-shadow text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white mb-5" style="line-height: 1.4;">
-  <span id="heroTitleLine1" class="block mb-1.5"></span>
-  <span id="heroTitleLine2" class="block"></span>
-</h1>
-<p id="heroDesc" class="hero-text-shadow text-base sm:text-[17px] text-white/95 leading-relaxed mb-8"></p>
-            <div class="flex flex-wrap items-center gap-3">
-              <button type="button" data-open-modal="visitorModal" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1D2475] text-white text-[15px] font-medium hover:bg-[#141954] transition-colors shadow-sm">
-                <span>처음 오셨나요?</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        </div>
+<img src="assets/hero-3.jpg" alt="여름수양회 단체 사진" class="hero-slide absolute inset-0 w-full h-full object-contain bg-[#1C1F2E] transition-opacity duration-700 ease-in-out opacity-0">
+<img src="assets/hero-4.jpg" alt="여름수양회 강당" class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0">
+<img src="assets/hero-5.jpg" alt="시험기간 간식 나눔" class="hero-slide absolute inset-0 w-full h-full object-contain bg-[#1C1F2E] transition-opacity duration-700 ease-in-out opacity-0">
+<img src="assets/hero-6.jpg" alt="탁구 모임" class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0">
+<img src="assets/hero-7.jpg" alt="농구 모임" class="hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out opacity-0">
       </div>
     </section>
-
-    <!-- 원형 아이콘 메뉴 -->
-    <nav class="circle-menu" aria-label="바로가기">
-      <div class="circle-menu-list">
-        <a href="#community">
-          <span class="circle-icon"><i data-lucide="church"></i></span>
-          <strong>교회 소개</strong>
-        </a>
-        <a href="#worship">
-          <span class="circle-icon"><i data-lucide="mic"></i></span>
-          <strong>예배 안내</strong>
-        </a>
-        <a href="#news">
-          <span class="circle-icon"><i data-lucide="file-text"></i></span>
-          <strong>소식과 주보</strong>
-        </a>
-        <a href="#qna">
-          <span class="circle-icon"><i data-lucide="message-circle-question"></i></span>
-          <strong>Q&amp;A</strong>
-        </a>
-        <a href="#location">
-          <span class="circle-icon"><i data-lucide="users"></i></span>
-          <strong>모임 안내</strong>
-        </a>
-      </div>
-    </nav>
 
     <!-- 예배 안내 -->
     <section id="worship" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-14 pb-4">
